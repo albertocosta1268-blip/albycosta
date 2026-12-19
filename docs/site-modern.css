@@ -88,3 +88,20 @@
     @media (max-width:880px) { .project-grid,.blog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .grid-2 { grid-template-columns:1fr; } }
     @media (max-width:560px) { .project-grid,.blog-grid { grid-template-columns:1fr; } .contact-social { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     @media (prefers-reduced-motion:reduce) { .project-card { transition:none; } .project-card:hover { transform:none; } }
+
+/* Home: sette social su una sola riga, anche sui telefoni. */
+#home .social-section { padding: .5rem 8px 1.25rem; }
+#home .social-panel { max-width: 850px; padding: .8rem 1rem .9rem; }
+#home .social-panel h2 { margin-bottom: .65rem; }
+#home .social-grid { grid-template-columns: repeat(7,minmax(0,1fr)); gap: .4rem; }
+#home a.social-link { min-height: 60px; padding: .3rem .1rem; gap: .2rem; white-space: nowrap; }
+#home .social-icon { width: 26px; height: 26px; }
+@media (max-width: 740px) {
+  #home .social-section { padding-inline: 4px; }
+  #home .social-panel { padding: .65rem 5px .7rem; }
+  #home .social-panel h2 { margin-inline: 4px; margin-bottom: .5rem; }
+  #home .social-grid { gap: 2px; }
+  #home a.social-link { min-height: 50px; border-radius: 8px; padding: 3px 0; gap: 2px; font-size: clamp(8px,2.4vw,12px); }
+  #home .social-icon { width: 22px; height: 22px; }
+  #home .social-icon svg { width: 20px; height: 20px; }
+}
