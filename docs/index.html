@@ -131,13 +131,8 @@
         </div>
       </div>
     </section>
-<section class="container home-projects"><h2>Scopri i miei progetti</h2><div class="project-grid"><a class="card project-card" href="biografia.html"><h3>Biografia</h3><p>Il mio percorso nella radio, nei podcast e nella comunicazione.</p><span>Scopri chi sono →</span></a>
-<a class="card project-card" href="radio.html"><h3>Radio</h3><p>Curiosando qua e là · dal lunedì al venerdì alle 17:00.</p><span>Ascolta la radio →</span></a>
-<a class="card project-card" href="podcast.html"><h3>Podcast</h3><p>PopNews e Dietro la voce, tra musica, storie e radio.</p><span>Esplora i podcast →</span></a>
-<a class="card project-card" href="formazione.html"><h3>Formazione</h3><p>Laboratori radiofonici, podcast e cinematografici.</p><span>Scopri i laboratori →</span></a>
-<a class="card project-card" href="blog.html"><h3>Blog</h3><p>Articoli, musica, cultura e curiosità.</p><span>Leggi gli articoli →</span></a>
-<a class="card project-card" href="contatti.html"><h3>Contatti</h3><p>Collaborazioni, interviste e informazioni.</p><span>Contattami →</span></a></div></section></main>
-<footer class="site-footer"><div class="container footer-inner"><p>© 2025 Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><p>© <span class="copyright-year">2026</span> Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
 const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
@@ -217,6 +212,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
   refreshHoliday(); setInterval(refreshHoliday,60000);
 })();
 </script>
+<script>document.querySelectorAll(".copyright-year").forEach(el => { el.textContent = new Intl.DateTimeFormat("it-IT", { year: "numeric", timeZone: "Europe/Rome" }).format(new Date()); });</script>
 </body></html>
 
 
