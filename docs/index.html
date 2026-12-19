@@ -7,22 +7,34 @@
   <meta name="description" content="Speaker radiofonico, blogger e autore. Notizie leggere, curiosità, musica e storie.">
   <link rel="stylesheet" href="assets/css/style.css">
   <style>
-.hero-photo {
-    ...
-}
-      width: 100%;
-      max-width: 400px;
-      border-radius: 18px;
-      box-shadow: 0 8px 25px rgba(0,0,0,.3);
-      opacity: 0;
-      transform: scale(0.95);
-      animation: fadeZoomIn .8s ease-out forwards;
+    .hero { padding: clamp(2.5rem,5vw,4.5rem) 0; }
+    .hero-grid { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(2rem,5vw,4.5rem); }
+    .hero-text, .hero-art { min-width: 0; }
+    .hero h1 { font-size: clamp(2.15rem,4.5vw,3.55rem); }
+    .hero-roles { margin: 1rem 0 .4rem; color: var(--text); font-weight: 600; }
+    .hero .lead { max-width: 42ch; }
+    .hero-cta { flex-wrap: wrap; }
+    .hero-art { display: flex; justify-content: center; }
+    .hero-photo { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 24px; box-shadow: 0 18px 48px #0006; }
+    #formazione { scroll-margin-top: 85px; }
+    .formation-intro { max-width: 78ch; color: var(--muted); }
+    .formation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+    .formation-card { padding: clamp(1.25rem,3vw,2rem); }
+    .formation-card h3 { margin: 0 0 .5rem; color: var(--accent); }
+    .formation-card .meta { color: var(--muted); margin: 0 0 1rem; }
+    .formation-card p:last-child { margin-bottom: 0; }
+    @media (max-width: 1050px) {
+      .nav-toggle { display: block; }
+      .site-nav { position: absolute; top: 62px; right: 12px; background: var(--panel); padding: .75rem; border-radius: 14px; display: none; flex-direction: column; box-shadow: 0 10px 30px #0006; }
+      .site-nav.open { display: flex; }
     }
-    @keyframes fadeZoomIn { to { opacity: 1; transform: scale(1); } }
-    @media (max-width:880px){
-      .hero-grid { grid-template-columns:1fr; gap:1.75rem; }
-      .hero-art { order:-1; text-align:center; }
-      .hero-photo { max-width:280px; }
+    @media (max-width: 880px) {
+      .hero-grid, .formation-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 1.75rem; }
+      .hero-text { text-align: center; }
+      .hero .lead { margin-inline: auto; }
+      .hero-cta { justify-content: center; }
+      .hero-photo { max-width: 340px; }
     }
   </style>
 </head>
@@ -38,6 +50,7 @@
       <nav class="site-nav" id="site-nav">
         <a href="#home">Home</a>
         <a href="#biografia">Biografia</a>
+        <a href="#formazione">Formazione</a>
         <a href="#onair">On Air</a>
         <a href="#programmi">Programmi</a>
         <a href="podcast.html">Podcast</a>
@@ -52,22 +65,18 @@
       <div class="container hero-grid">
         <div class="hero-text">
           <h1>🎙️ On Air con <span class="accent">Alby</span></h1>
-
+          <p class="hero-roles">Speaker radiofonico · Podcaster · Blogger · Docente</p>
           <p class="lead">Notizie leggere e curiose, musica e sorrisi. La tua pausa di buonumore ogni giorno.</p>
           <div class="hero-cta">
             <a href="#onair" class="btn">🎙️ Ascolta On Air</a>
-           
-
-
             <a href="podcast.html" class="btn btn-ghost">▶️ Vai al Podcast</a>
           </div>
         </div>
         <div class="hero-art">
-       
+          <img src="assets/img/alby-ritratto.webp" class="hero-photo" alt="Alby Costa" width="1088" height="1089" fetchpriority="high">
         </div>
       </div>
     </section>
-<img src="assets/img/alby-ritratto.webp" class="hero-photo" alt="Alby Costa" style="width: 700px !important; max-width: 90% !important; height: auto !important; display: block !important; margin: 25px auto !important;">
     <section id="biografia" class="card-section" aria-labelledby="titolo-biografia" style="scroll-margin-top:85px;">
       <div class="container">
         <article class="card">
@@ -81,6 +90,26 @@
             <p>La curiosità, la sensibilità e la voglia di raccontare rappresentano il filo conduttore del suo percorso professionale, accompagnato dal desiderio di crescere e dare vita a nuovi progetti nel mondo della comunicazione.</p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="formazione" class="card-section" aria-labelledby="titolo-formazione">
+      <div class="container">
+        <h2 id="titolo-formazione" style="color:var(--accent);">Formazione</h2>
+        <p class="formation-intro">La passione per la comunicazione incontra la didattica: percorsi teorici e pratici pensati per sviluppare la creatività, la capacità di esprimersi e il lavoro di gruppo, con particolare attenzione all'inclusione.</p>
+        <div class="formation-grid">
+          <article class="card formation-card">
+            <h3>Laboratorio radio e podcast</h3>
+            <p class="meta">Dal 2026 · Istituto Santa Chiara</p>
+            <p>Un percorso per scoprire il mondo della radio, imparare a usare il microfono, preparare interviste, registrare e montare contenuti audio. Con <strong>Friends Cast</strong>, i ragazzi sperimentano in prima persona la realizzazione di un podcast.</p>
+          </article>
+          <article class="card formation-card">
+            <h3>Laboratorio cinematografico</h3>
+            <p class="meta">In programma · Primavera 2027</p>
+            <p>Un nuovo percorso dedicato al cinema e alla comunicazione audiovisiva, per esplorare il linguaggio delle immagini e la narrazione attraverso la creatività.</p>
+          </article>
+        </div>
+        <a href="mailto:albycosta.radio@outlook.com?subject=Informazioni%20sui%20laboratori" class="btn btn-ghost">Informazioni e collaborazioni didattiche</a>
       </div>
     </section>
 
