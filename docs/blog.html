@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Alby Costa</title><meta name="description" content="Gli ultimi articoli di Alby Costa.">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="site-modern.css">
+
+</head><body><header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" class="logo"><span>Alby Costa</span></a>
+<button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+<nav class="site-nav" id="site-nav" aria-label="Navigazione principale"><a href="index.html">Home</a>
+<a href="biografia.html">Biografia</a>
+<a href="radio.html">Radio</a>
+<a href="podcast.html">Podcast</a>
+<a href="formazione.html">Formazione</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contatti.html">Contatti</a></nav>
+</div></header>
+<main class="page-content"><div class="container page-intro"><h1>Blog</h1><p>Musica, cultura, curiosità e articoli dal blog di Alby.</p></div><section id="blog" class="container"><div id="rss-blog" class="blog-grid" aria-live="polite"><p>Caricamento articoli in corso...</p></div><p><a class="btn" href="https://ilblogdialby68.blogspot.com" target="_blank" rel="noopener">Vai al blog completo</a></p></section></main>
+<footer class="site-footer"><div class="container footer-inner"><p>© 2025 Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
+const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script><script>
+function renderBloggerPosts(data){
+  const grid=document.getElementById('rss-blog'); grid.replaceChildren();
+  try {
+    const posts=data.feed.entry||[];
+    if(!posts.length){grid.textContent='Nessun articolo da mostrare.';return;}
+    posts.slice(0,6).forEach(p=>{
+      const url=new URL(p.link.find(l=>l.rel==='alternate').href);
+      if(!['https:','http:'].includes(url.protocol))return;
+      const item=document.createElement('article');item.className='card';
+      const time=document.createElement('time');time.dateTime=p.published.$t;time.textContent=new Date(p.published.$t).toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'});
+      const heading=document.createElement('h2'),link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener';link.textContent=p.title.$t;heading.append(link);
+      const desc=document.createElement('p');desc.textContent=(p.summary?.$t||p.content?.$t||'').replace(/<[^>]+>/g,'').slice(0,135)+'…';
+      const more=document.createElement('a');more.className='btn btn-ghost';more.href=url.href;more.target='_blank';more.rel='noopener';more.textContent='Leggi';more.setAttribute('aria-label','Leggi '+p.title.$t);
+      item.append(time,heading,desc,more);grid.append(item);
+    });
+  }catch(e){grid.textContent='Non è stato possibile caricare gli articoli. Puoi visitarli sul blog completo.';}
+}
+</script><script src="https://ilblogdialby68.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=6&callback=renderBloggerPosts" onerror="document.getElementById('rss-blog').textContent='Non è stato possibile caricare gli articoli. Visita il blog completo.'"></script></body></html>

@@ -1,98 +1,27 @@
 <!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alby Costa — Sito Ufficiale</title>
-  <meta name="description" content="Speaker radiofonico, blogger e autore. Notizie leggere, curiosità, musica e storie.">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    .hero { padding: clamp(2.5rem,5vw,4.5rem) 0; }
-    .hero-grid { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(2rem,5vw,4.5rem); }
-    .hero-text, .hero-art { min-width: 0; }
-    .hero h1 { font-size: clamp(2.15rem,4.5vw,3.55rem); }
-    .hero-roles { margin: 1rem 0 .4rem; color: var(--text); font-weight: 600; }
-    .hero .lead { max-width: 42ch; }
-    .hero-cta { flex-wrap: wrap; }
-    .hero-art { display: flex; justify-content: center; }
-    .hero-photo { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 24px; box-shadow: 0 18px 48px #0006; }
-    #formazione { scroll-margin-top: 85px; }
-    .formation-intro { max-width: 78ch; color: var(--muted); }
-    .formation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; margin: 1.5rem 0; }
-    .formation-card { padding: clamp(1.25rem,3vw,2rem); }
-    .formation-card h3 { margin: 0 0 .5rem; color: var(--accent); }
-    .formation-card .meta { color: var(--muted); margin: 0 0 1rem; }
-    .formation-card p:last-child { margin-bottom: 0; }
-    @media (max-width: 1050px) {
-      .nav-toggle { display: block; }
-      .site-nav { position: absolute; top: 62px; right: 12px; background: var(--panel); padding: .75rem; border-radius: 14px; display: none; flex-direction: column; box-shadow: 0 10px 30px #0006; }
-      .site-nav.open { display: flex; }
-    }
-    @media (max-width: 880px) {
-      .hero-grid, .formation-grid { grid-template-columns: 1fr; }
-      .hero-grid { gap: 1.75rem; }
-      .hero-text { text-align: center; }
-      .hero .lead { margin-inline: auto; }
-      .hero-cta { justify-content: center; }
-      .hero-photo { max-width: 340px; }
-    }
-
-    body { background: #0c1422; color: #eef2f8; }
-    .site-header { background: rgba(12,20,34,.94); border-bottom: 1px solid rgba(148,163,184,.13); backdrop-filter: blur(14px); }
-    .hero { background: radial-gradient(ellipse at 82% 35%,rgba(255,209,55,.075),transparent 38%), radial-gradient(ellipse at 18% 0%,#19283e 0%,transparent 55%); }
-    .hero h1 { letter-spacing: -.045em; line-height: 1.1; }
-    .hero-roles { color: #e0e7f2; }
-    .hero-photo { border: 1px solid rgba(255,213,79,.32); box-shadow: 0 18px 48px #0005, 0 0 0 7px rgba(255,213,79,.05); }
-    .card { background: linear-gradient(145deg,#172235,#121c2d); border: 1px solid rgba(148,163,184,.15); box-shadow: 0 12px 30px #0002; border-radius: 20px; }
-    .btn { border-radius: 12px; box-shadow: 0 5px 16px rgba(255,211,60,.13); transition: transform .18s ease, box-shadow .18s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn.btn-ghost { box-shadow: none; border: 1px solid rgba(255,213,79,.25); }
-    .social-section { padding: .5rem 0 2.75rem; }
-    .social-panel { padding: 1.35rem clamp(.8rem,2.4vw,1.8rem) 1.6rem; border: 1px solid rgba(148,163,184,.17); background: #131e30; border-radius: 20px; box-shadow: 0 10px 28px #0002; }
-    .social-panel h2 { font-size: 1.12rem; margin: 0 0 1.1rem; color: var(--accent); }
-    .social-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .55rem; }
-    a.social-link { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; color: #eef2f8; text-decoration: none; font-size: .82rem; font-weight: 600; min-height: 78px; border-radius: 13px; background: #0e1828; border: 1px solid rgba(148,163,184,.13); padding: .65rem .25rem; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
-    a.social-link:hover, a.social-link:focus-visible { background: #203047; border-color: var(--accent); transform: translateY(-2px); }
-    .social-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; color: var(--social-color,#fff); }
-    .social-facebook { --social-color: #5899ff; } .social-instagram { --social-color: #f27aac; } .social-youtube { --social-color: #ff4545; } .social-spotify { --social-color: #1ed760; } .social-mixcloud { --social-color: #64dcd0; }
-    .contact-social { grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 1.25rem; }
-    #contatti .contact-list { overflow-wrap: anywhere; }
-    @media (max-width: 740px) { .social-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } .social-section { padding-inline: 1rem; } }
-    @media (max-width: 360px) { .social-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
-    @media (prefers-reduced-motion: reduce) { .social-link, .btn { transition: none; } .social-link:hover, .btn:hover { transform: none; } }
-  </style>
-</head>
-
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand">
-   <img src="assets/img/logo.svg" alt="Logo Alby Costa" class="logo">
-        <span>Alby Costa</span>
-      </a>
-      <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">☰</button>
-      <nav class="site-nav" id="site-nav">
-        <a href="#home">Home</a>
-        <a href="#biografia">Biografia</a>
-        <a href="#formazione">Formazione</a>
-        <a href="#onair">On Air</a>
-        <a href="#programmi">Programmi</a>
-        <a href="podcast.html">Podcast</a>
-        <a href="#blog">Blog</a>
-        <a href="#contatti">Contatti</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="home">
-    <section class="hero">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sito ufficiale | Alby Costa</title><meta name="description" content="Speaker radiofonico, podcaster, blogger e docente. Radio, musica, cultura e formazione.">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="site-modern.css">
+<script>const legacy={'#biografia':'biografia.html','#formazione':'formazione.html','#onair':'radio.html','#programmi':'radio.html','#podcast':'podcast.html','#dietro-la-voce':'podcast.html#dietro-la-voce','#blog':'blog.html','#contatti':'contatti.html'};if(legacy[location.hash])location.replace(legacy[location.hash]);</script>
+</head><body><header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" class="logo"><span>Alby Costa</span></a>
+<button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+<nav class="site-nav" id="site-nav" aria-label="Navigazione principale"><a href="index.html" aria-current="page">Home</a>
+<a href="biografia.html">Biografia</a>
+<a href="radio.html">Radio</a>
+<a href="podcast.html">Podcast</a>
+<a href="formazione.html">Formazione</a>
+<a href="blog.html">Blog</a>
+<a href="contatti.html">Contatti</a></nav>
+</div></header>
+<main id="home"><section class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
           <h1>🎙️ On Air con <span class="accent">Alby</span></h1>
           <p class="hero-roles">Speaker radiofonico · Podcaster · Blogger · Docente</p>
           <p class="lead">Notizie leggere e curiose, musica e sorrisi. La tua pausa di buonumore ogni giorno.</p>
           <div class="hero-cta">
-            <a href="#onair" class="btn">🎙️ Ascolta On Air</a>
+            <a href="radio.html" class="btn">🎙️ Ascolta On Air</a>
             <a href="podcast.html" class="btn btn-ghost">▶️ Vai al Podcast</a>
           </div>
         </div>
@@ -100,8 +29,7 @@
           <img src="assets/img/alby-ritratto.webp" class="hero-photo" alt="Alby Costa" width="1088" height="1089" fetchpriority="high">
         </div>
       </div>
-    </section>
-    <section class="social-section" aria-labelledby="titolo-social">
+    </section><section class="social-section" aria-labelledby="titolo-social">
       <div class="container social-panel">
         <h2 id="titolo-social">Seguimi sui social</h2>
         <div class="social-grid">
@@ -115,253 +43,14 @@
         </div>
       </div>
     </section>
-
-    <section id="biografia" class="card-section" aria-labelledby="titolo-biografia" style="scroll-margin-top:85px;">
-      <div class="container">
-        <article class="card">
-          <div class="card-body" style="max-width:85ch;margin:0 auto;">
-            <h2 id="titolo-biografia" style="color:var(--accent);margin-top:0;">Biografia professionale</h2>
-            <p><strong>Alby è uno speaker radiofonico, podcaster, blogger e docente di laboratori multimediali</strong>, originario del territorio pavese, con una grande passione per la radio, la musica, il cinema e la comunicazione.</p>
-            <p>Da novembre 2025 conduce <strong>Curiosando qua e là</strong> su Radio A.R.C. Rete 101, programma radiofonico in onda dal lunedì al venerdì alle 17, dedicato a curiosità, attualità, spettacolo, musica e costume.</p>
-            <p>È ideatore e conduttore di due progetti editoriali: <strong>PopNews – I dischi che hanno fatto la storia</strong>, dedicato agli album che hanno segnato intere generazioni, e <strong>Dietro la voce</strong>, un videopodcast disponibile su YouTube e Spotify che racconta il mondo della radio, la sua storia e i suoi protagonisti.</p>
-            <p>Nel 2026 intraprende anche un percorso nell'ambito della formazione, diventando docente di laboratorio radiofonico e podcast presso l'Istituto Santa Chiara, con particolare attenzione all'inclusione e alla valorizzazione delle capacità comunicative dei ragazzi con disabilità. Nella primavera del 2027 è previsto un nuovo impegno come docente di laboratorio cinematografico.</p>
-            <p>Attivo sui social network, dove ha costruito una community di migliaia di persone, Alby condivide esperienze professionali, riflessioni personali e contenuti culturali.</p>
-            <p>La curiosità, la sensibilità e la voglia di raccontare rappresentano il filo conduttore del suo percorso professionale, accompagnato dal desiderio di crescere e dare vita a nuovi progetti nel mondo della comunicazione.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="formazione" class="card-section" aria-labelledby="titolo-formazione">
-      <div class="container">
-        <h2 id="titolo-formazione" style="color:var(--accent);">Formazione</h2>
-        <p class="formation-intro">La passione per la comunicazione incontra la didattica: percorsi teorici e pratici pensati per sviluppare la creatività, la capacità di esprimersi e il lavoro di gruppo, con particolare attenzione all'inclusione.</p>
-        <div class="formation-grid">
-          <article class="card formation-card">
-            <h3>Laboratorio radio e podcast</h3>
-            <p class="meta">Dal 2026 · Istituto Santa Chiara</p>
-            <p>Un percorso per scoprire il mondo della radio, imparare a usare il microfono, preparare interviste, registrare e montare contenuti audio. Con <strong>Friends Cast</strong>, i ragazzi sperimentano in prima persona la realizzazione di un podcast.</p>
-          </article>
-          <article class="card formation-card">
-            <h3>Laboratorio cinematografico</h3>
-            <p class="meta">In programma · Primavera 2027</p>
-            <p>Un nuovo percorso dedicato al cinema e alla comunicazione audiovisiva, per esplorare il linguaggio delle immagini e la narrazione attraverso la creatività.</p>
-          </article>
-        </div>
-        <a href="mailto:albycosta.radio@outlook.com?subject=Informazioni%20sui%20laboratori" class="btn btn-ghost">Informazioni e collaborazioni didattiche</a>
-      </div>
-    </section>
-
-    <section id="onair" class="card-section">
-      <div class="container">
-        <div class="card onair">
-          <div class="card-body">
-            <h2>On Air</h2>
-            <p class="program-title"><strong>Curiosando qua e là</strong></p>
-            <p>In onda <strong>dal lunedì al venerdì</strong> alle <strong>17:00</strong></p>
-            <p>Su <strong>Radio A.R.C. Rete 101</strong></p>
-            <div class="pill-row">
-              <span class="pill">Intrattenimento</span>
-              <span class="pill">Curiosità</span>
-              <span class="pill">Musica</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a class="btn" href="https://radioarc.it/" target="_blank" rel="noopener">🎙️ Ascolta in diretta</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="programmi" class="container grid-2">
-      <div>
-        <h2>Programmi</h2>
-        <ul class="list">
-          <li>
-            <h3>Curiosando qua e là</h3>
-            <p>Un'ora di leggerezza: notizie curiose, tendenze musicali, piccoli fatti che fanno sorridere.</p>
-            <p class="meta">Lun–Ven · 17:00 · Radio A.R.C. Rete 101</p>
-          </li>
-          <li>
-         
-        </ul>
-      </div>
-      <aside class="note">
-        <p><strong>Novità:</strong> Sito aggiornato. Se vuoi segnalare un evento o una curiosità, scrivi nella sezione Contatti.</p>
-      </aside>
-    </section>
-
-   <section id="podcast" class="band" style="text-align:center;padding:50px 0;">
-  <div class="container">
-    <h2 style="color:#FFD54F;">🎙️ Podcast PopNews</h2>
-    <p>Ascolta le ultime puntate direttamente su <strong>Spotify</strong>.</p>
-
-    <iframe style="border-radius:12px;margin-top:15px;"
-            src="https://open.spotify.com/embed/show/1uUfLgZnpuYkqdAX8jCDAW?utm_source=generator&theme=0"
-            width="100%" height="232" frameborder="0" 
-            allowfullscreen="" 
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-            loading="lazy">
-    </iframe>
-
-    <p style="margin-top:20px;">
-      <a class="btn btn-ghost" href="https://open.spotify.com/show/1uUfLgZnpuYkqdAX8jCDAW" target="_blank" rel="noopener">
-        🎧 Apri su Spotify
-      </a>
-    </p>
-  </div>
-</section> 
-
-<section id="dietro-la-voce" class="band" style="text-align:center;padding:50px 0;">
-  <div class="container">
-    <h2 style="color:#FFD54F;">🎙️ Dietro la voce</h2>
-    <p>Un viaggio nel mondo della radio, tra ricordi,
-    emozioni e storie raccontate da Alby Costa.</p>
-    <p class="meta">Un nuovo episodio ogni due martedì.</p>
-
-<h3>Playlist ufficiale – Dietro la voce</h3>
-<div style="max-width:800px;margin:20px auto;">
-  <iframe
-    width="100%"
-    height="400"
-    src="https://www.youtube.com/embed/videoseries?list=PLGPWSZlZL_dA"
-    title="Dietro la voce - Playlist ufficiale"
-    style="border:0;border-radius:12px;"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
-</div>
-
-<p style="margin-top:15px;">
-  <a class="btn btn-ghost" href="https://youtube.com/playlist?list=PLGPWSZlZL_dA" target="_blank" rel="noopener">
-    Guarda tutta la playlist su YouTube
-  </a>
-</p>
-
-  </div>
-</section>
-
-<section id="blog" class="container">
-  <h2>Ultimi dal Blog</h2>
-  <div id="rss-blog" class="blog-grid">
-    <p>Caricamento articoli in corso...</p>
-  </div>
-  <p style="text-align:center;margin-top:10px;">
-    <a class="btn" href="https://ilblogdialby68.blogspot.com" target="_blank" rel="noopener">
-      Vai al blog completo
-    </a>
-  </p>
-</section>
-
-<script>
-  function renderBloggerPosts(data){
-    try{
-      const container = document.getElementById("rss-blog");
-      container.innerHTML = "";
-      const posts = data.feed.entry.slice(0,3);
-      posts.forEach(p=>{
-        const title = p.title.$t;
-        const link = p.link.find(l=>l.rel==="alternate").href;
-        const summary = (p.summary?.$t || p.content?.$t || "")
-                          .replace(/<[^>]+>/g,"")
-                          .slice(0,120) + "...";
-        const date = new Date(p.published.$t)
-                        .toLocaleDateString("it-IT",{day:"2-digit",month:"short",year:"numeric"});
-        container.innerHTML += `
-          <div style="
-            border-radius:16px;
-            box-shadow:0 4px 15px rgba(255,255,255,.1);
-            padding:18px;
-            margin:15px 0;
-            background:#111;
-            color:#eee;
-          ">
-            <div style="font-size:.85rem;color:#aaa;">${date}</div>
-            <h3 style="margin:6px 0;">
-              <a href="${link}" target="_blank" rel="noopener"
-                 style="color:#fff;text-decoration:none;">
-                 ${title}
-              </a>
-            </h3>
-            <p style="color:#ccc;">${summary}</p>
-            <p>
-              <a class="btn btn-ghost" href="${link}" target="_blank" rel="noopener"
-                 style="color:#fff;border:1px solid #fff;padding:6px 12px;border-radius:8px;">
-                 Leggi
-              </a>
-            </p>
-          </div>
-        `;
-      });
-    }catch(e){
-      document.getElementById("rss-blog").innerHTML =
-        "<p style='color:#ccc;'>Errore nel caricamento del feed.</p>";
-    }
-  }
-</script>
-
-
-
-<!-- Feed JSONP di Blogger con immagini -->
-<script src="https://ilblogdialby68.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=3&callback=renderBloggerPosts"></script>
-<!-- Feed JSONP di Blogger -->
-<script src="https://ilblogdialby68.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=3&callback=renderBloggerPosts"></script>
-
-
-    <section id="contatti" class="band">
-      <div class="container grid-2">
-        <div>
-          <h2>Contatti</h2>
-          <p>Per collaborazioni, press e info:</p>
-          <ul class="contact-list">
-            <li>📧 <a href="mailto:albycosta.radio@outlook.com">albycosta.radio@outlook.com</a></li>
-          </ul>
-          <div class="social-grid contact-social" aria-label="Profili social">
-            <a class="social-link social-facebook" href="https://www.facebook.com/alberto.costa.963" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="currentColor" d="M14 21v-8h2.7l.4-3H14V8c0-.9.3-1.5 1.6-1.5H17V3.8c-.3 0-1.3-.2-2.5-.2-2.6 0-4.4 1.6-4.4 4.5V10H7v3h3.1v8z"/></svg></span><span>Facebook</span></a>
-            <a class="social-link social-instagram" href="https://www.instagram.com/alby.68/" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span>Instagram</span></a>
-            <a class="social-link social-threads" href="https://www.threads.net/@alby.68" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M20.2 8.5C19.3 4.4 16.4 2.4 12 2.4 6.3 2.4 3.4 6 3.4 12S6.3 21.6 12 21.6c4.3 0 7.7-2 7.7-5.8 0-3.5-2.9-5.2-6.5-5.2-3.1 0-5.4 1.2-5.4 3.5 0 1.7 1.5 2.7 3.4 2.7 3.6 0 5-2.5 5-5.6 0-3.6-1.7-5.2-4.2-5.2-1.8 0-3.1.8-3.9 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span>Threads</span></a>
-            <a class="social-link social-youtube" href="https://www.youtube.com/@AlbyCosta" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path fill="white" d="m10 8.5 6 3.5-6 3.5z"/></svg></span><span>YouTube</span></a>
-            <a class="social-link social-spotify" href="https://open.spotify.com/show/1uUfLgZnpuYkqdAX8jCDAW" target="_blank" rel="noopener" aria-label="Spotify – PopNews"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6 9c4.5-1.3 8.2-.8 12 1.4M7 12.5c3.4-1 6.9-.5 10 1.1M8 15.7c2.8-.7 5.3-.3 7.8.9" fill="none" stroke="#0d1828" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>Spotify</span></a>
-            <a class="social-link social-mixcloud" href="https://www.mixcloud.com/alby-costa/" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M3 16v-3m3 5V9m3 10V7m3 12V5m3 13v-8m3 7v-5m3 3v-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Mixcloud</span></a>
-            <a class="social-link social-x" href="https://x.com/AlbyCosta68" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="currentColor" d="M18.8 2H22l-7 8 8.2 12h-6.4l-5-7.3L5.4 22H2.2l7.8-8.9L2 2h6.6l4.6 6.8L18.8 2zM17.7 20h1.8L7.6 4H5.7z"/></svg></span><span>X</span></a>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Parliamone!</h3>
-            <p>Se hai una notizia curiosa o un evento, scrivimi: potrei parlarne in diretta.</p>
-            <a class="btn btn-ghost"
-               href="mailto:albycosta.radio@outlook.com?subject=Richiesta%20informazioni%20dal%20sito%20Alby&body=Ciao%20Alby%2C%0A%0Ati%20scrivo%20dal%20tuo%20sito.%20Vorrei%20parlare%20di%3A%20________%0A%0AGrazie%21">
-              Scrivi ora
-            </a>
-               
-          
-            
-  
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2025 Alby Costa — Tutti i diritti riservati.</p>
-    </div>
-  </footer>
-
-  <script>
-    const toggle = document.querySelector('.nav-toggle');
-    const nav = document.querySelector('#site-nav');
-    if (toggle && nav) {
-      toggle.addEventListener('click', () => {
-        const open = nav.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    }
-  </script>
-
-  <!-- Secondo aggiornamento — Ottobre 2025 -->
-</body>
-</html>
+<section class="container home-projects"><h2>Scopri i miei progetti</h2><div class="project-grid"><a class="card project-card" href="biografia.html"><h3>Biografia</h3><p>Il mio percorso nella radio, nei podcast e nella comunicazione.</p><span>Scopri chi sono →</span></a>
+<a class="card project-card" href="radio.html"><h3>Radio</h3><p>Curiosando qua e là · dal lunedì al venerdì alle 17:00.</p><span>Ascolta la radio →</span></a>
+<a class="card project-card" href="podcast.html"><h3>Podcast</h3><p>PopNews e Dietro la voce, tra musica, storie e radio.</p><span>Esplora i podcast →</span></a>
+<a class="card project-card" href="formazione.html"><h3>Formazione</h3><p>Laboratori radiofonici, podcast e cinematografici.</p><span>Scopri i laboratori →</span></a>
+<a class="card project-card" href="blog.html"><h3>Blog</h3><p>Articoli, musica, cultura e curiosità.</p><span>Leggi gli articoli →</span></a>
+<a class="card project-card" href="contatti.html"><h3>Contatti</h3><p>Collaborazioni, interviste e informazioni.</p><span>Contattami →</span></a></div></section></main>
+<footer class="site-footer"><div class="container footer-inner"><p>© 2025 Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
+const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script></body></html>

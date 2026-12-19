@@ -1,43 +1,69 @@
 <!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Podcast | Alby Costa</title>
-  <meta name="description" content="Ascolta tutti gli episodi del podcast di Alby Costa — curiosità, musica e storie di vita.">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/img/logo.svg" alt="Logo Alby Costa" class="logo">
-        <span>Alby Costa</span>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast | Alby Costa</title><meta name="description" content="PopNews e Dietro la voce: ascolta e guarda i podcast di Alby.">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="site-modern.css">
+
+</head><body><header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" class="logo"><span>Alby Costa</span></a>
+<button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+<nav class="site-nav" id="site-nav" aria-label="Navigazione principale"><a href="index.html">Home</a>
+<a href="biografia.html">Biografia</a>
+<a href="radio.html">Radio</a>
+<a href="podcast.html" aria-current="page">Podcast</a>
+<a href="formazione.html">Formazione</a>
+<a href="blog.html">Blog</a>
+<a href="contatti.html">Contatti</a></nav>
+</div></header>
+<main class="page-content podcast-page"><div class="container page-intro"><h1>Podcast</h1><p>Le voci, le storie e la musica raccontate da Alby — sempre con un tocco di curiosità e leggerezza.</p></div><div class="container"><section id="podcast" class="band" style="text-align:center;padding:50px 0;">
+  <div class="container">
+    <h2 style="color:#FFD54F;">🎙️ Podcast PopNews</h2>
+    <p>Ascolta le ultime puntate direttamente su <strong>Spotify</strong>.</p>
+
+    <iframe title="PopNews su Spotify" style="border-radius:12px;margin-top:15px;"
+            src="https://open.spotify.com/embed/show/1uUfLgZnpuYkqdAX8jCDAW?utm_source=generator&theme=0"
+            width="100%" height="400" frameborder="0" 
+            allowfullscreen="" 
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+            loading="lazy">
+    </iframe>
+
+    <p style="margin-top:20px;">
+      <a class="btn btn-ghost" href="https://open.spotify.com/show/1uUfLgZnpuYkqdAX8jCDAW" target="_blank" rel="noopener">
+        🎧 Apri su Spotify
       </a>
-      <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <a href="podcast.html" class="active">Podcast</a>
-        <a href="https://ilblogdialby68.blogspot.com" target="_blank">Blog</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container" style="padding:2rem 0;">
-    <h1>🎧 Il Podcast di Alby Costa</h1>
-    <p>Le voci, le storie e la musica raccontate da Alby — sempre con un tocco di curiosità e leggerezza.</p>
-
-    <!-- Embed Spotify -->
-    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/show/1uUfLgZnpuYkqdAX8jCDAW" width="100%" height="400" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-
-    <p style="margin-top:1rem;">
-      <a class="btn btn-ghost" href="https://open.spotify.com/show/1uUfLgZnpuYkqdAX8jCDAW?si=dc8b23f7f6ce46c8" target="_blank" rel="noopener">Ascolta su Spotify</a>
     </p>
-  </main>
+  </div>
+</section><section id="dietro-la-voce" class="band" style="text-align:center;padding:50px 0;">
+  <div class="container">
+    <h2 style="color:#FFD54F;">🎙️ Dietro la voce</h2>
+    <p>Un viaggio nel mondo della radio, tra ricordi,
+    emozioni e storie raccontate da Alby Costa.</p>
+    <p class="meta">Un nuovo episodio ogni due martedì.</p>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2025 Alby Costa — Tutti i diritti riservati.</p>
-    </div>
-  </footer>
-</body>
-</html>
+<h3>Playlist ufficiale – Dietro la voce</h3>
+<div style="max-width:800px;margin:20px auto;">
+  <iframe
+    width="100%"
+    height="400"
+    src="https://www.youtube.com/embed/videoseries?list=PLGPWSZlZL_dA"
+    title="Dietro la voce - Playlist ufficiale"
+    style="border:0;border-radius:12px;"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<p style="margin-top:15px;">
+  <a class="btn btn-ghost" href="https://youtube.com/playlist?list=PLGPWSZlZL_dA" target="_blank" rel="noopener">
+    Guarda tutta la playlist su YouTube
+  </a>
+</p>
+
+  </div>
+</section></div></main>
+<footer class="site-footer"><div class="container footer-inner"><p>© 2025 Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
+const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script></body></html>

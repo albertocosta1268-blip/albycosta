@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio | Alby Costa</title><meta name="description" content="Curiosando qua e là, in onda dal lunedì al venerdì alle 17:00.">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="site-modern.css">
+
+</head><body><header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" class="logo"><span>Alby Costa</span></a>
+<button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+<nav class="site-nav" id="site-nav" aria-label="Navigazione principale"><a href="index.html">Home</a>
+<a href="biografia.html">Biografia</a>
+<a href="radio.html" aria-current="page">Radio</a>
+<a href="podcast.html">Podcast</a>
+<a href="formazione.html">Formazione</a>
+<a href="blog.html">Blog</a>
+<a href="contatti.html">Contatti</a></nav>
+</div></header>
+<main class="page-content"><div class="container page-intro"><h1>Radio</h1><p>Musica, notizie curiose e sorrisi: la tua pausa di buonumore ogni giorno.</p></div><div class="container"><article class="card radio-card"><h2>Curiosando qua e là</h2><p class="meta">Radio A.R.C. Rete 101</p><p>In onda <strong>dal lunedì al venerdì alle 17:00</strong>.</p><p>Un'ora di leggerezza: notizie curiose, tendenze musicali, piccoli fatti che fanno sorridere.</p><div class="pill-row"><span class="pill">Intrattenimento</span><span class="pill">Curiosità</span><span class="pill">Musica</span></div><p><a class="btn" href="https://radioarc.it/" target="_blank" rel="noopener">🎙️ Ascolta in diretta</a></p></article><p>Hai una curiosità o un evento da segnalare? <a href="contatti.html" style="color:var(--accent)">Scrivimi</a>.</p></div></main>
+<footer class="site-footer"><div class="container footer-inner"><p>© 2025 Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
+const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script></body></html>

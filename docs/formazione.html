@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formazione | Alby Costa</title><meta name="description" content="Laboratori radio, podcast e cinema.">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="site-modern.css">
+
+</head><body><header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" class="logo"><span>Alby Costa</span></a>
+<button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+<nav class="site-nav" id="site-nav" aria-label="Navigazione principale"><a href="index.html">Home</a>
+<a href="biografia.html">Biografia</a>
+<a href="radio.html">Radio</a>
+<a href="podcast.html">Podcast</a>
+<a href="formazione.html" aria-current="page">Formazione</a>
+<a href="blog.html">Blog</a>
+<a href="contatti.html">Contatti</a></nav>
+</div></header>
+<main class="page-content"><div class="container page-intro"><h1>Formazione</h1></div><section id="formazione" class="card-section" aria-label="Laboratori didattici">
+      <div class="container">
+        
+        <p class="formation-intro">La passione per la comunicazione incontra la didattica: percorsi teorici e pratici pensati per sviluppare la creatività, la capacità di esprimersi e il lavoro di gruppo, con particolare attenzione all'inclusione.</p>
+        <div class="formation-grid">
+          <article class="card formation-card">
+            <h3>Laboratorio radio e podcast</h3>
+            <p class="meta">Dal 2026 · Istituto Santa Chiara</p>
+            <p>Un percorso per scoprire il mondo della radio, imparare a usare il microfono, preparare interviste, registrare e montare contenuti audio. Con <strong>Friends Cast</strong>, i ragazzi sperimentano in prima persona la realizzazione di un podcast.</p>
+          </article>
+          <article class="card formation-card">
+            <h3>Laboratorio cinematografico</h3>
+            <p class="meta">In programma · Primavera 2027</p>
+            <p>Un nuovo percorso dedicato al cinema e alla comunicazione audiovisiva, per esplorare il linguaggio delle immagini e la narrazione attraverso la creatività.</p>
+          </article>
+        </div>
+        <a href="mailto:albycosta.radio@outlook.com?subject=Informazioni%20sui%20laboratori" class="btn btn-ghost">Informazioni e collaborazioni didattiche</a>
+      </div>
+    </section></main>
+<footer class="site-footer"><div class="container footer-inner"><p>© 2025 Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
+const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script></body></html>
