@@ -72,6 +72,24 @@
 <script>const legacy={'#biografia':'biografia.html','#formazione':'formazione.html','#onair':'radio.html','#programmi':'radio.html','#podcast':'podcast.html','#dietro-la-voce':'podcast.html#dietro-la-voce','#blog':'blog.html','#contatti':'contatti.html'};if(legacy[location.hash])location.replace(legacy[location.hash]);</script>
 <style>.live-radio-button{font:inherit;font-weight:700;border:0;cursor:pointer;line-height:inherit}.live-radio-status{font-size:.875rem;color:var(--text);margin:.55rem 0 0}.live-radio-status:empty{display:none}.live-radio-fallback{color:var(--accent);font-size:.875rem}.live-radio-fallback[hidden]{display:none}</style>
 <style>.live-radio-brand{display:inline-flex;align-items:center;gap:.65rem;max-width:100%;vertical-align:middle}.live-radio-brand .live-radio-logo{display:block;width:45px;height:auto;max-height:80px;object-fit:contain;flex:0 0 45px}.live-radio-brand .live-radio-button{min-width:0;text-align:center}@media(max-width:420px){.live-radio-brand{gap:.5rem}.live-radio-brand .live-radio-logo{width:37px;flex-basis:37px}}</style>
+<style>
+/* Natale 2026: decorazioni temporanee della homepage */
+.hero.alby-christmas{position:relative;isolation:isolate}
+.alby-christmas .hero-grid{position:relative;z-index:1}
+.alby-holiday-lights{position:absolute;inset:0 0 auto;height:18px;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;z-index:0;border-top:1px solid rgba(228,190,103,.35)}
+.alby-holiday-lights i{display:block;width:6px;height:10px;border-radius:0 0 60% 60%;background:#ffe5a0;box-shadow:0 2px 10px 3px rgba(255,203,104,.45);transform:translateY(3px)}
+.alby-holiday-lights i:nth-child(3n){background:#fff6dd;box-shadow:0 2px 10px 3px rgba(255,237,192,.35)}
+.alby-holiday-lights i:nth-child(even){transform:translateY(7px)}
+.alby-holiday-snow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.alby-holiday-snow i{position:absolute;top:-16px;left:var(--left);width:var(--size);height:var(--size);background:#fff;border-radius:50%;opacity:var(--opacity);animation:alby-snow-fall var(--duration) linear var(--delay) infinite}
+@keyframes alby-snow-fall{from{top:-16px;transform:translateX(0)}to{top:calc(100% + 16px);transform:translateX(var(--drift))}}
+.alby-holiday-snow.is-paused{display:none}
+.alby-holiday-greeting{display:flex;align-items:center;gap:.75rem;width:fit-content;max-width:100%;margin:1.35rem 0 0;padding:.7rem 1rem;border:1px solid rgba(255,213,79,.32);border-radius:14px;background:linear-gradient(120deg,rgba(218,175,77,.12),rgba(17,34,42,.35));color:#ffe3a0;font-size:clamp(.95rem,2.4vw,1.12rem);font-weight:600;line-height:1.4}
+.alby-holiday-tree{flex:none;font-size:1.45rem;line-height:1}
+.alby-holiday-toggle{display:block;margin:.5rem 0 0;padding:.3rem .1rem;color:#d5dce7;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:.75rem}
+@media(max-width:880px){.alby-holiday-greeting,.alby-holiday-toggle{margin-inline:auto}.alby-holiday-lights i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.alby-holiday-snow,.alby-holiday-toggle{display:none}}
+</style>
 </head><body><header class="site-header"><div class="container header-inner">
 <a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" class="logo"><span>Alby Costa</span></a>
 <button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
@@ -157,6 +175,46 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
   audio.addEventListener('error', fail);
   audio.addEventListener('ended', fail);
   audio.addEventListener('pause', () => { if (active && audio.paused) stop(); });
+})();
+</script>
+<script>
+(() => {
+  const hero = document.querySelector('.hero');
+  const roles = hero?.querySelector('.hero-roles');
+  if (!hero || !roles) return;
+  const getRomeDate = () => {
+    const parts = new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const part = name => parts.find(item => item.type === name).value;
+    return [part('year'),part('month'),part('day')].join('-');
+  };
+  let holidayNodes = [];
+  function refreshHoliday() {
+    const date = getRomeDate();
+    if (date < '2026-12-19' || date >= '2027-01-07') {
+      holidayNodes.forEach(node => node.remove()); holidayNodes = []; hero.classList.remove('alby-christmas'); return;
+    }
+    if (holidayNodes.length) return;
+    hero.classList.add('alby-christmas');
+    const lights = document.createElement('div'); lights.className = 'alby-holiday-lights'; lights.setAttribute('aria-hidden','true');
+    for (let i=0;i<32;i++) lights.append(document.createElement('i'));
+    const snow = document.createElement('div'); snow.className = 'alby-holiday-snow'; snow.setAttribute('aria-hidden','true');
+    for (let i=0;i<24;i++) {
+      const flake = document.createElement('i'), duration = 9+Math.random()*9;
+      flake.style.setProperty('--left',(Math.random()*100).toFixed(2)+'%');
+      flake.style.setProperty('--size',(2+Math.random()*3).toFixed(1)+'px');
+      flake.style.setProperty('--opacity',(.18+Math.random()*.32).toFixed(2));
+      flake.style.setProperty('--duration',duration.toFixed(2)+'s');
+      flake.style.setProperty('--delay',(-Math.random()*duration).toFixed(2)+'s');
+      flake.style.setProperty('--drift',(Math.random()*64-32).toFixed(0)+'px'); snow.append(flake);
+    }
+    const greeting = document.createElement('p'); greeting.className = 'alby-holiday-greeting';
+    const tree = document.createElement('span'); tree.className = 'alby-holiday-tree'; tree.setAttribute('aria-hidden','true'); tree.textContent = '🎄';
+    greeting.append(tree,document.createTextNode('Buone feste, con affetto, Alby'));
+    const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'alby-holiday-toggle'; toggle.textContent = 'Ferma neve';
+    toggle.addEventListener('click',()=>{const paused=snow.classList.toggle('is-paused');toggle.textContent=paused?'Mostra neve':'Ferma neve';});
+    roles.after(greeting); greeting.after(toggle); hero.prepend(lights,snow); holidayNodes=[lights,snow,greeting,toggle];
+  }
+  refreshHoliday(); setInterval(refreshHoliday,60000);
 })();
 </script>
 </body></html>
