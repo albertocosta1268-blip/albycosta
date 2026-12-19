@@ -70,6 +70,7 @@
 }</script>
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="site-modern.css">
 
+<style>.live-radio-button{font:inherit;font-weight:700;border:0;cursor:pointer;line-height:inherit}.live-radio-status{font-size:.875rem;color:var(--text);margin:.55rem 0 0}.live-radio-status:empty{display:none}.live-radio-fallback{color:var(--accent);font-size:.875rem}.live-radio-fallback[hidden]{display:none}</style>
 </head><body><header class="site-header"><div class="container header-inner">
 <a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" class="logo"><span>Alby Costa</span></a>
 <button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
@@ -81,9 +82,45 @@
 <a href="blog.html">Blog</a>
 <a href="contatti.html">Contatti</a></nav>
 </div></header>
-<main class="page-content"><div class="container page-intro"><h1>Radio</h1><p>Musica, notizie curiose e sorrisi: la tua pausa di buonumore ogni giorno.</p></div><div class="container"><article class="card radio-card"><h2>Curiosando qua e là</h2><p class="meta">Radio A.R.C. Rete 101</p><p>In onda <strong>dal lunedì al venerdì alle 17:00</strong>.</p><p>Un'ora di leggerezza: notizie curiose, tendenze musicali, piccoli fatti che fanno sorridere.</p><div class="pill-row"><span class="pill">Intrattenimento</span><span class="pill">Curiosità</span><span class="pill">Musica</span></div><p><a class="btn" href="https://radioarc.it/" target="_blank" rel="noopener">🎙️ Ascolta in diretta</a></p></article><p>Hai una curiosità o un evento da segnalare? <a href="contatti.html" style="color:var(--accent)">Scrivimi</a>.</p></div></main>
+<main class="page-content"><div class="container page-intro"><h1>Radio</h1><p>Musica, notizie curiose e sorrisi: la tua pausa di buonumore ogni giorno.</p></div><div class="container"><article class="card radio-card"><h2>Curiosando qua e là</h2><p class="meta">Radio A.R.C. Rete 101</p><p>In onda <strong>dal lunedì al venerdì alle 17:00</strong>.</p><p>Un'ora di leggerezza: notizie curiose, tendenze musicali, piccoli fatti che fanno sorridere.</p><div class="pill-row"><span class="pill">Intrattenimento</span><span class="pill">Curiosità</span><span class="pill">Musica</span></div><p><button type="button" class="btn live-radio-button" id="live-radio-button" aria-controls="live-radio" aria-pressed="false">▶ Ascolta la radio in diretta</button></p><audio id="live-radio" preload="none" aria-label="Radio A.R.C. Rete 101"></audio><p id="live-radio-status" class="live-radio-status" role="status" aria-live="polite"></p><a id="live-radio-fallback" class="live-radio-fallback" href="https://radioarc.it/" target="_blank" rel="noopener" hidden>Apri il sito della radio</a></article><p>Hai una curiosità o un evento da segnalare? <a href="contatti.html" style="color:var(--accent)">Scrivimi</a>.</p></div></main>
 <footer class="site-footer"><div class="container footer-inner"><p>© 2025 Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
 const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
-</script></body></html>
+</script>
+<script>
+(() => {
+  const audio = document.getElementById('live-radio');
+  const button = document.getElementById('live-radio-button');
+  const status = document.getElementById('live-radio-status');
+  const fallback = document.getElementById('live-radio-fallback');
+  const stream = 'https://arclibrary.grausof.it/stream';
+  let active = false, attempt = 0, timer;
+  function show(playing, message = '') {
+    button.textContent = playing ? '■ Ferma la radio' : '▶ Ascolta la radio in diretta';
+    button.setAttribute('aria-pressed', String(playing));
+    status.textContent = message;
+  }
+  function stop(message = '', failed = false) {
+    active = false; attempt++; clearTimeout(timer);
+    audio.pause(); audio.removeAttribute('src'); audio.load();
+    show(false, message); fallback.hidden = !failed;
+  }
+  function fail() { if (active) stop('Diretta momentaneamente non disponibile. Riprova tra poco.', true); }
+  button.addEventListener('click', () => {
+    if (active) { stop(); return; }
+    active = true; const current = ++attempt;
+    fallback.hidden = true;
+    show(true, 'Connessione alla radio…');
+    audio.src = stream;
+    timer = setTimeout(fail, 15000);
+    audio.play().catch(() => { if (current === attempt) fail(); });
+  });
+  audio.addEventListener('playing', () => { if (active) { clearTimeout(timer); show(true, '● In ascolto · Radio A.R.C. Rete 101'); } });
+  audio.addEventListener('waiting', () => { if (active) { show(true, 'Connessione alla radio…'); clearTimeout(timer); timer = setTimeout(fail, 15000); } });
+  audio.addEventListener('error', fail);
+  audio.addEventListener('ended', fail);
+  audio.addEventListener('pause', () => { if (active && audio.paused) stop(); });
+})();
+</script>
+</body></html>
