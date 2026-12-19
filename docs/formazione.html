@@ -100,8 +100,9 @@
         <a href="mailto:albycosta.radio@outlook.com?subject=Informazioni%20sui%20laboratori" class="btn btn-ghost">Informazioni e collaborazioni didattiche</a>
       </div>
     </section></main>
-<footer class="site-footer"><div class="container footer-inner"><p>© 2025 Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
+<footer class="site-footer"><div class="container footer-inner"><p>© <span class="copyright-year">2026</span> Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
 const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
-</script></body></html>
+</script><script>document.querySelectorAll(".copyright-year").forEach(el => { el.textContent = new Intl.DateTimeFormat("it-IT", { year: "numeric", timeZone: "Europe/Rome" }).format(new Date()); });</script>
+</body></html>
