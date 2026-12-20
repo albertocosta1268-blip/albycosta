@@ -73,8 +73,18 @@
 }</script>
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="site-modern.css">
 
+<style>
+/* Testata con marchio centrato e navigazione sulla destra. */
+.site-header .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:center;padding-block:.5rem}
+.site-header .brand{grid-column:2;grid-row:1;justify-self:center;display:flex;align-items:center;justify-content:center}
+.site-header .brand .logo{display:block;width:96px;height:49px;object-fit:contain}
+.site-header .nav-toggle{grid-column:3;grid-row:1;justify-self:end}
+.site-header .site-nav{grid-column:3;grid-row:1;justify-self:end;gap:.25rem}
+@media(min-width:1051px){.site-header .site-nav a{font-size:.875rem;padding:.4rem .3rem;white-space:nowrap}}
+@media(max-width:1050px){.site-header .site-nav{top:100%;right:12px;gap:.5rem}}
+</style>
 </head><body><header class="site-header"><div class="container header-inner">
-<a href="index.html" class="brand"><img src="assets/img/logo-alby.webp" alt="" class="logo" width="384" height="196" style="width:76px;height:39px;object-fit:contain;flex-shrink:0"><span>Alby Costa</span></a>
+<a href="index.html" class="brand" aria-label="Alby Costa - Home"><img src="assets/img/logo-alby.webp" alt="" class="logo" width="384" height="196"></a>
 <button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
 <nav class="site-nav" id="site-nav" aria-label="Navigazione principale"><a href="index.html">Home</a>
 <a href="biografia.html" aria-current="page">Biografia</a>
