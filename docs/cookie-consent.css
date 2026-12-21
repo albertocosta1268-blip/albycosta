@@ -1,0 +1,17 @@
+.alby-cookie-banner,.alby-cookie-banner *{box-sizing:border-box}
+.alby-cookie-banner[hidden]{display:none!important}
+.alby-cookie-banner{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:min(390px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;z-index:9999;border:1px solid #49556a;border-radius:16px;background:#131e30;color:#eef2f8;padding:14px 16px 13px;box-shadow:0 12px 34px rgba(0,0,0,.4);font:400 14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;text-align:left}
+.alby-cookie-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.alby-cookie-top strong{font-size:15px;color:#f7d865}
+.alby-cookie-banner p{margin:8px 0 12px;color:#e0e7f2;font-size:inherit}
+.alby-cookie-banner button{font:inherit;color:#eef2f8;cursor:pointer}
+.alby-cookie-close{width:30px;height:30px;border:1px solid #556277;border-radius:8px;background:transparent;padding:0;font-size:20px!important;line-height:1!important}
+.alby-cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.alby-cookie-actions button{min-height:44px;padding:7px 8px;background:#202e44;border:1px solid #6c7d98;border-radius:9px;font-size:13px;font-weight:650}
+.alby-cookie-actions button:hover,.alby-cookie-close:hover{background:#32425e}
+.alby-cookie-banner button:focus-visible,.alby-cookie-banner a:focus-visible,.alby-privacy-links a:focus-visible,.alby-privacy-links button:focus-visible{outline:2px solid #f7d865;outline-offset:3px}
+.alby-cookie-info{display:inline-block;margin-top:10px;color:#f7d865;font-size:12px;text-decoration:underline}
+.alby-privacy-links{display:inline-flex;gap:.75rem;align-items:center;flex-wrap:wrap;font-size:.82rem}
+.alby-privacy-links a,.alby-privacy-links button{color:inherit;text-decoration:underline}
+.alby-privacy-links button{font:inherit;cursor:pointer;padding:0;background:none;border:none}
+@media(max-width:470px){.alby-cookie-banner{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px)}}

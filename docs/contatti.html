@@ -80,6 +80,7 @@
 @media(min-width:1051px){.site-header .site-nav a{font-size:.875rem;padding:.4rem .3rem;white-space:nowrap}}
 @media(max-width:1050px){.site-header .site-nav{top:100%;right:12px;gap:.5rem}}
 </style>
+<link rel="stylesheet" href="cookie-consent.css?v=1"><script src="cookie-consent.js?v=1" defer></script>
 </head><body><header class="site-header"><div class="container header-inner">
 <a href="index.html" class="brand" aria-label="Alby Costa - Home"><img src="assets/img/logo-alby.webp" alt="" class="logo" width="384" height="196"></a>
 <button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
@@ -130,7 +131,7 @@
         </div>
       </div>
     </section></main>
-<footer class="site-footer"><div class="container footer-inner"><p>© <span class="copyright-year">2026</span> Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a></div></footer><script>
+<footer class="site-footer"><div class="container footer-inner"><p>© <span class="copyright-year">2026</span> Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a><span class="alby-privacy-links"><a href="privacy.html">Privacy e cookie</a><button type="button" data-cookie-preferences>Preferenze cookie</button></span></div></footer><script>
 const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
