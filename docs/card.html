@@ -61,10 +61,10 @@
 <div class="card-action-grid">
 <a class="btn" href="Alby_Costa.vcf" download="Alby_Costa.vcf">Salva nei contatti</a>
 <button class="btn btn-ghost" type="button" id="share-card">Condividi biglietto</button>
-<a class="btn btn-ghost" href="https://wa.me/?text=Alby%20Costa%20%E2%80%93%20Biglietto%20da%20visita%20digitale%3A%20https%3A%2F%2Fwww.albycosta.it%2Fcard.html" target="_blank" rel="noopener">Condividi su WhatsApp</a>
+<a class="btn btn-ghost" href="https://wa.me/?text=Alby%20Costa%20%E2%80%93%20Sito%20ufficiale%3A%20https%3A%2F%2Fwww.albycosta.it%2F" target="_blank" rel="noopener">Condividi su WhatsApp</a>
 </div>
 <p class="share-feedback" role="status" id="share-feedback"></p>
-<div class="card-qr"><img src="alby-card-qr.png" width="296" height="296" alt="QR code per aprire il biglietto da visita di Alby Costa"><p>Inquadra il QR code per aprire il biglietto.</p><a href="alby-card-qr.png" download="Alby_Costa_QR.png">Scarica QR code</a></div>
+<div class="card-qr"><img src="alby-home-qr.png" width="264" height="264" alt="QR code per aprire il sito ufficiale di Alby Costa"><p>Inquadra il QR code per aprire il sito ufficiale.</p><a href="alby-home-qr.png" download="Alby_Costa_QR.png">Scarica QR code</a></div>
 <div class="card-socials"><div class="social-grid contact-social" aria-label="Profili social">
             <a class="social-link social-facebook" href="https://www.facebook.com/alberto.costa.963" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="currentColor" d="M14 21v-8h2.7l.4-3H14V8c0-.9.3-1.5 1.6-1.5H17V3.8c-.3 0-1.3-.2-2.5-.2-2.6 0-4.4 1.6-4.4 4.5V10H7v3h3.1v8z"/></svg></span><span>Facebook</span></a>
             <a class="social-link social-instagram" href="https://www.instagram.com/alby.68/" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span>Instagram</span></a>
@@ -76,7 +76,7 @@
           </div></div>
 </article></main>
 <script>
-(()=>{const url='https://www.albycosta.it/card.html',status=document.getElementById('share-feedback');document.getElementById('share-card').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Alby Costa',text:'Biglietto da visita digitale',url});return;}catch(e){if(e.name==='AbortError')return;}}
+(()=>{const url='https://www.albycosta.it/',status=document.getElementById('share-feedback');document.getElementById('share-card').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Alby Costa',text:'Sito ufficiale di Alby Costa',url});return;}catch(e){if(e.name==='AbortError')return;}}
 try{await navigator.clipboard.writeText(url);status.textContent='Link copiato! Puoi incollarlo e condividerlo.';}catch(e){status.textContent='Copia questo indirizzo: '+url;}});})();
 </script>
 <footer class="site-footer"><div class="container footer-inner"><p>© <span class="copyright-year">2026</span> Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a><span class="alby-privacy-links"><a href="privacy.html">Privacy e cookie</a><button type="button" data-cookie-preferences>Preferenze cookie</button></span></div></footer><script>
@@ -86,3 +86,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 </script><script>document.querySelectorAll(".copyright-year").forEach(el => { el.textContent = new Intl.DateTimeFormat("it-IT", { year: "numeric", timeZone: "Europe/Rome" }).format(new Date()); });</script>
 
 </body></html>
+
