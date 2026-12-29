@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | Alby Costa</title>
+<meta name="description" content="La galleria fotografica ufficiale di Alby Costa: ritratti personali, radio, musica e momenti fuori onda.">
+<link rel="canonical" href="https://www.albycosta.it/gallery.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-alby.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Alby Costa"><meta property="og:title" content="Gallery | Alby Costa"><meta property="og:description" content="La galleria fotografica ufficiale di Alby Costa."><meta property="og:url" content="https://www.albycosta.it/gallery.html"><meta property="og:image" content="https://www.albycosta.it/alby-01.webp">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="site-modern.css"><link rel="stylesheet" href="gallery-nav.css?v=1">
+<style>
+/* Testata con marchio centrato e navigazione sulla destra. */
+.site-header .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:center;padding-block:.5rem}
+.site-header .brand{grid-column:2;grid-row:1;justify-self:center;display:flex;align-items:center;justify-content:center}
+.site-header .brand .logo{display:block;width:96px;height:49px;object-fit:contain}
+.site-header .nav-toggle{grid-column:3;grid-row:1;justify-self:end}
+.site-header .site-nav{grid-column:3;grid-row:1;justify-self:end;gap:.25rem}
+@media(min-width:1051px){.site-header .site-nav a{font-size:.875rem;padding:.4rem .3rem;white-space:nowrap}}
+@media(max-width:1050px){.site-header .site-nav{top:100%;right:12px;gap:.5rem}}
+</style>
+<link rel="stylesheet" href="cookie-consent.css?v=1"><script src="cookie-consent.js?v=1" defer></script>
+<style>
+.gallery-page{padding-bottom:clamp(2rem,5vw,4rem)}
+.gallery-intro{padding-bottom:1.75rem;text-align:center}
+.gallery-grid{columns:3;column-gap:clamp(.65rem,1.8vw,1.15rem)}
+.gallery-tile{display:block;width:100%;margin:0 0 clamp(.65rem,1.8vw,1.15rem);padding:0;border:1px solid rgba(255,213,79,.16);border-radius:14px;overflow:hidden;background:#131e30;cursor:zoom-in;break-inside:avoid;box-shadow:0 8px 26px #0003}
+.gallery-tile img{display:block;width:100%;height:auto;transition:transform .28s ease}
+.gallery-tile:hover img{transform:scale(1.025)}
+.gallery-tile:focus-visible{outline:2px solid #f4ce54;outline-offset:3px}
+@media(max-width:800px){.gallery-grid{columns:2}}
+@media(max-width:400px){.gallery-grid{column-gap:.5rem}.gallery-tile{border-radius:9px;margin-bottom:.5rem}}
+@media(prefers-reduced-motion:reduce){.gallery-tile img{transition:none}}
+.gallery-viewer{padding:0;border:0;background:#0b111c;color:#fff;width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;overflow:hidden}
+.gallery-viewer[open]{display:grid;grid-template-rows:52px minmax(0,1fr) 58px;align-items:center}
+.gallery-viewer::backdrop{background:#000d}
+.viewer-top,.viewer-bottom{display:flex;justify-content:center;align-items:center;gap:18px;padding:8px 16px}
+.viewer-top{justify-content:space-between}
+.viewer-top span{font-size:.875rem;letter-spacing:.04em}
+.gallery-viewer button{color:#fff;background:#1a293d;border:1px solid #586578;border-radius:9px;min-width:44px;min-height:44px;font:inherit;cursor:pointer}
+.gallery-viewer button:focus-visible{outline:2px solid #f4ce54}
+.viewer-photo{display:block;max-height:100%;max-width:100%;height:100%;width:100%;object-fit:contain;touch-action:pan-y}
+.viewer-bottom button{padding:0 20px}
+</style>
+</head><body><header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand" aria-label="Alby Costa - Home"><img src="assets/img/logo-alby.webp" alt="" class="logo" width="384" height="196"></a>
+<button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+<nav class="site-nav" id="site-nav" aria-label="Navigazione principale"><a href="index.html">Home</a>
+<a href="biografia.html" >Biografia</a>
+<a href="radio.html">Radio</a>
+<a href="podcast.html">Podcast</a>
+<a href="formazione.html">Formazione</a>
+<a href="blog.html">Blog</a>
+<a href="gallery.html" aria-current="page">Gallery</a>
+<a href="contatti.html">Contatti</a></nav>
+</div></header>
+<main class="page-content gallery-page">
+<div class="container page-intro gallery-intro"><h1>Gallery</h1></div>
+<section class="container" aria-label="Fotografie di Alby Costa">
+<div class="gallery-grid">
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby nello studio radiofonico"><img src="alby-01.webp" width="1024" height="1536" alt="Alby nello studio radiofonico" fetchpriority="high" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby con camicia bianca al tramonto"><img src="alby-02.webp" width="1206" height="1763" alt="Alby con camicia bianca al tramonto" fetchpriority="high" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby al microfono di Radio A.R.C."><img src="alby-03.webp" width="1206" height="1169" alt="Alby al microfono di Radio A.R.C." fetchpriority="high" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby durante un laboratorio"><img src="alby-04.webp" width="1206" height="1158" alt="Alby durante un laboratorio" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby a Pavia"><img src="alby-05.webp" width="1206" height="1140" alt="Alby a Pavia" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby davanti al microfono con giacca grigia"><img src="alby-06.webp" width="1206" height="1197" alt="Alby davanti al microfono con giacca grigia" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Ritratto di Alby con camicia bianca"><img src="alby-07.webp" width="1206" height="1159" alt="Ritratto di Alby con camicia bianca" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby in terrazza"><img src="alby-08.webp" width="1206" height="1118" alt="Alby in terrazza" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby in polo corallo"><img src="alby-09.webp" width="1222" height="1536" alt="Alby in polo corallo" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby all’aperto con auricolari"><img src="alby-10.webp" width="1206" height="1581" alt="Alby all’aperto con auricolari" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby al pianoforte"><img src="alby-11.webp" width="1206" height="1165" alt="Alby al pianoforte" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby con occhiali da sole in auto"><img src="alby-12.webp" width="1206" height="1349" alt="Alby con occhiali da sole in auto" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby accanto al microfono"><img src="alby-13.webp" width="1206" height="1211" alt="Alby accanto al microfono" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby sorridente in un locale"><img src="alby-14.webp" width="1206" height="1204" alt="Alby sorridente in un locale" loading="lazy" decoding="async"></button>
+<button class="gallery-tile" type="button" aria-label="Ingrandisci: Alby durante una passeggiata serale"><img src="alby-15.webp" width="1206" height="1149" alt="Alby durante una passeggiata serale" loading="lazy" decoding="async"></button>
+</div></section></main>
+<dialog class="gallery-viewer" id="gallery-viewer" aria-label="Visualizzazione fotografia">
+<div class="viewer-top"><span id="viewer-count" aria-live="polite"></span><button type="button" id="viewer-close" aria-label="Chiudi fotografia">✕</button></div>
+<img class="viewer-photo" id="viewer-photo" alt="">
+<div class="viewer-bottom"><button type="button" id="viewer-prev" aria-label="Fotografia precedente">←</button><button type="button" id="viewer-next" aria-label="Fotografia successiva">→</button></div>
+</dialog>
+<script>
+(()=>{const tiles=[...document.querySelectorAll('.gallery-tile')],viewer=document.getElementById('gallery-viewer'),photo=document.getElementById('viewer-photo'),count=document.getElementById('viewer-count'),close=document.getElementById('viewer-close');let index=0,origin=null,x=null;function show(i){index=(i+tiles.length)%tiles.length;const img=tiles[index].querySelector('img');photo.src=img.src;photo.alt=img.alt;count.textContent=(index+1)+' / '+tiles.length;}tiles.forEach((tile,i)=>tile.addEventListener('click',()=>{origin=tile;show(i);viewer.showModal();document.body.style.overflow='hidden';close.focus();}));close.addEventListener('click',()=>viewer.close());document.getElementById('viewer-prev').addEventListener('click',()=>show(index-1));document.getElementById('viewer-next').addEventListener('click',()=>show(index+1));viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}});viewer.addEventListener('close',()=>{document.body.style.overflow='';if(origin)origin.focus()});photo.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX},{passive:true});photo.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>45)show(index+(d<0?1:-1))},{passive:true});})();
+</script>
+<footer class="site-footer"><div class="container footer-inner"><p>© <span class="copyright-year">2026</span> Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a><span class="alby-privacy-links"><a href="privacy.html">Privacy e cookie</a><button type="button" data-cookie-preferences>Preferenze cookie</button></span></div></footer><script>
+const toggle=document.querySelector('.nav-toggle'), nav=document.querySelector('#site-nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script><script>document.querySelectorAll(".copyright-year").forEach(el => { el.textContent = new Intl.DateTimeFormat("it-IT", { year: "numeric", timeZone: "Europe/Rome" }).format(new Date()); });</script>
+
+</body></html>
