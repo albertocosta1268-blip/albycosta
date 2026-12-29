@@ -121,7 +121,12 @@
               Scrivi ora
             </a>
             <div style="border-top:1px solid #34445b;margin-top:1.5rem;padding-top:1rem;">
-              <h3 style="margin:0 0 .4rem;color:var(--accent);">Press Kit</h3>
+              <h3 style="margin:0 0 .4rem;color:var(--accent);">Biglietto da visita digitale</h3>
+<p>Salva il mio contatto e condividi il biglietto con il QR code.</p>
+<a href="card.html" class="btn">Apri il biglietto da visita</a>
+</div>
+<div style="border-top:1px solid #34445b;margin-top:1.5rem;padding-top:1rem;">
+<h3 style="margin:0 0 .4rem;color:var(--accent);">Press Kit</h3>
               <p>Profilo professionale, fotografia, progetti e contatti in un unico documento PDF.</p>
               <a href="Press_Kit_Alby.pdf" class="btn btn-ghost" download="Press_Kit_Alby.pdf">↓ Scarica il mio Press Kit (PDF)</a>
             </div>
@@ -139,5 +144,6 @@ toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');tog
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
 </script><script>document.querySelectorAll(".copyright-year").forEach(el => { el.textContent = new Intl.DateTimeFormat("it-IT", { year: "numeric", timeZone: "Europe/Rome" }).format(new Date()); });</script>
 </body></html>
+
 
 
