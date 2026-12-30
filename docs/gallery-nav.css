@@ -5,3 +5,9 @@
   .site-header .header-inner .site-nav.open {display:flex}
 }
 
+
+/* Music Selection: mantieni il menu leggibile senza sovrapporlo al logo. */
+@media (min-width:1281px){
+ .site-header:not(.music-header) .header-inner .site-nav{flex-wrap:wrap;justify-content:flex-end;max-width:100%;row-gap:.1rem}
+ .site-header:not(.music-header) .header-inner .site-nav a{padding:.25rem .25rem;font-size:.79rem}
+}
