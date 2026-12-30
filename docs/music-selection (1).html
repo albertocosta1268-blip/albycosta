@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alby Music Selection | La musica che mi racconta</title>
+<meta name="description" content="Scopri Alby Music Selection: la playlist personale di Alby Costa. La musica che mi racconta, da ascoltare su Apple Music.">
+<link rel="canonical" href="https://www.albycosta.it/music-selection.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-alby.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Alby Costa">
+<meta property="og:title" content="Alby Music Selection – La musica che mi racconta">
+<meta property="og:description" content="La playlist personale di Alby, per conoscermi attraverso le canzoni che amo.">
+<meta property="og:url" content="https://www.albycosta.it/music-selection.html">
+<meta property="og:image" content="https://www.albycosta.it/music-selection-hero.webp">
+<meta property="og:image:width" content="1199">
+<meta property="og:image:height" content="540">
+<meta property="og:image:alt" content="Alby con le cuffie e i vinili – Alby Music Selection">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alby Music Selection – La musica che mi racconta">
+<meta name="twitter:description" content="La playlist personale di Alby Costa su Apple Music.">
+<meta name="twitter:image" content="https://www.albycosta.it/music-selection-hero.webp">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="site-modern.css">
+<link rel="stylesheet" href="cookie-consent.css?v=1">
+<script src="cookie-consent.js?v=1" defer></script>
+<style>
+:root{--accent:#ffd000}
+body{background:#020b1a;color:#fff;line-height:1.55}
+/* Testata con marchio centrato e navigazione sulla destra. */
+.site-header .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:center;padding-block:.5rem}
+.site-header .brand{grid-column:2;grid-row:1;justify-self:center;display:flex;align-items:center;justify-content:center}
+.site-header .brand .logo{display:block;width:96px;height:49px;object-fit:contain}
+.site-header .nav-toggle{grid-column:3;grid-row:1;justify-self:end}
+.site-header .site-nav{grid-column:3;grid-row:1;justify-self:end;gap:.25rem}
+@media(min-width:1051px){.site-header .site-nav a{font-size:.875rem;padding:.4rem .3rem;white-space:nowrap}}
+@media(max-width:1050px){.site-header .site-nav{top:100%;right:12px;gap:.5rem}}
+.site-header{--accent:#facc15;line-height:1.6}
+.music-main{max-width:1280px;margin:0 auto;width:100%;isolation:isolate;overflow:hidden;background:#020b1d}
+.music-hero{margin:0;line-height:0;border-bottom:1px solid #162a49}
+.music-hero img{display:block;width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.music-body{position:relative;background:radial-gradient(ellipse at 2% 92%,#126fe9b8,transparent 23%),radial-gradient(ellipse at 100% 78%,#b86a2090,transparent 18%),radial-gradient(ellipse at 90% 44%,#103570a0,transparent 25%),radial-gradient(ellipse at 3% 35%,#164fc88c,transparent 19%),linear-gradient(180deg,#030d1d,#03132e 78%,#03102b);padding:0 4.3%;overflow:hidden}
+.music-quote{max-width:1000px;margin:0 auto;text-align:center;padding:clamp(12px,1.3vw,20px) 2%;font-family:Georgia,'Times New Roman',serif;font-weight:600;font-style:italic;line-height:1.26;font-size:clamp(1rem,1.88vw,1.5rem);color:#fff;text-wrap:pretty}
+.music-quote:before,.music-quote:after{font-family:Georgia,serif;color:#ffd000;font-size:1.8em;font-weight:900;line-height:.6;vertical-align:-.22em;display:inline}
+.music-quote:before{content:'“';margin-right:.45em}
+.music-quote:after{content:'”';margin-left:.45em}
+.music-listen{display:grid;grid-template-columns:38.7% minmax(0,1fr);gap:2%;align-items:stretch;padding:clamp(8px,1vw,15px) 0 0}
+.music-apple{display:block;border-radius:20px;overflow:hidden;min-width:0;position:relative;line-height:0;box-shadow:0 7px 28px #0006}
+.music-apple img{display:block;width:100%;height:100%;object-fit:cover}
+.music-apple:hover{filter:brightness(1.09)}
+.music-apple:focus-visible{outline:3px solid #ffd000;outline-offset:3px}
+.music-player{border:1.5px solid #365783;border-radius:20px;min-width:0;overflow:hidden;background:#0d1525;box-shadow:0 7px 28px #0006;display:flex;flex-direction:column}
+.music-player iframe{border:0;width:100%;display:block;min-height:365px;height:100%;flex:1;background:#0d1525;color-scheme:dark;align-self:stretch}
+.music-firma{margin:0 -4.7%;line-height:0}
+.music-firma img{width:100%;height:auto;display:block}
+.music-footer{background:#020b1a;padding:1rem 0}
+@media(min-width:1000px){.music-listen{min-height:clamp(375px,35.8vw,452px)}}
+@media(max-width:900px){.music-listen{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px}.music-apple{width:min(100%,426px);margin:0 auto;height:auto}.music-apple img{height:auto}.music-player iframe{height:480px;flex:auto;width:100%}.music-quote{padding:1rem 0;font-size:clamp(1rem,3.8vw,1.25rem);line-height:1.45}.music-firma{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="gallery-nav.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.albycosta.it/music-selection.html#webpage","url":"https://www.albycosta.it/music-selection.html","name":"Alby Music Selection – La musica che mi racconta","inLanguage":"it-IT","isPartOf":{"@id":"https://www.albycosta.it/#website"},"about":{"@id":"https://www.albycosta.it/#alby"}}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand" aria-label="Alby Costa - Home"><img src="assets/img/logo-alby.webp" alt="" class="logo" width="384" height="196"></a>
+<button class="nav-toggle" aria-label="Apri menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+<nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+<a href="index.html">Home</a><a href="biografia.html">Biografia</a><a href="radio.html">Radio</a><a href="podcast.html">Podcast</a><a href="formazione.html">Formazione</a><a href="blog.html">Blog</a><a href="gallery.html">Gallery</a><a href="music-selection.html" aria-current="page">Music Selection</a><a href="contatti.html">Contatti</a>
+</nav></div></header>
+<main class="music-main">
+<h1 class="sr-only">Alby Music Selection – La musica che mi racconta</h1>
+<figure class="music-hero"><img src="music-selection-hero.webp" alt="Alby con le cuffie, tra vinili e luci blu e oro. Alby Music Selection – La musica che mi racconta." width="1199" height="540" fetchpriority="high"></figure>
+<div class="music-body">
+<blockquote class="music-quote">Ho scelto di condividere con voi la mia playlist personale per farvi conoscere qualcosa in più di me, attraverso le canzoni che amo, le emozioni che mi regalano e la passione per la musica che accompagna la mia vita.</blockquote>
+<section class="music-listen" aria-label="Ascolta Alby Music Selection">
+<a class="music-apple" href="https://music.apple.com/it/playlist/alby-music-selection/pl.u-Dmy6t0BKVvL" target="_blank" rel="noopener noreferrer" aria-label="Ascolta la mia playlist su Apple Music (si apre in una nuova scheda)"><img src="music-selection-apple.webp" width="426" height="422" alt="Apple Music – Ascolta la mia playlist"></a>
+<div class="music-player">
+<iframe title="Alby Music Selection – Player ufficiale Apple Music" src="https://embed.music.apple.com/it/playlist/alby-music-selection/pl.u-Dmy6t0BKVvL?theme=dark" allow="encrypted-media; clipboard-write; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+</section>
+<figure class="music-firma"><img src="music-selection-firma.webp" width="1199" height="136" alt="Buon ascolto, Alby."></figure>
+</div>
+</main>
+<footer class="site-footer music-footer"><div class="container footer-inner"><p>© <span class="copyright-year">2026</span> Alby Costa — Tutti i diritti riservati.</p><a href="contatti.html">Contatti e collaborazioni</a><span class="alby-privacy-links"><a href="privacy.html">Privacy e cookie</a><button type="button" data-cookie-preferences>Preferenze cookie</button></span></div></footer>
+<script>
+const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('#site-nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+document.querySelector('.copyright-year').textContent=new Intl.DateTimeFormat('it-IT',{year:'numeric',timeZone:'Europe/Rome'}).format(new Date());
+</script>
+</body>
+</html>
